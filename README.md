@@ -1,0 +1,52 @@
+# Kaji Engineering
+
+A set of engineering Skills for Hermes Agent, enabled one Git checkout at a time. Start with the question you need answered. A reproducible bug rarely needs a design interview, and a design question rarely needs a benchmark.
+
+**Reviewing the project?** Read the [worked examples](WORKFLOWS.md), then open a Skill below to see exactly what the agent is asked to do. No installation or GitHub credentials are needed to read the procedures.
+
+## Two ways in
+
+- [ask-kaji](companion-1.0.0/ask-kaji/SKILL.md) teaches without starting work. Try: “Which Skill would help me find out why an invitation works twice? Give me a prompt, not a fix.”
+- [setup-kaji](companion-1.0.0/setup-kaji/SKILL.md) checks, installs or removes the package for one checkout. Try: “Check this repository for Kaji Engineering. Make no changes.”
+
+These are optional profile-level companions. The eleven project Skills below work independently of the companions.
+
+## Choose a Skill
+
+| Skill | Question | Example request |
+|---|---|---|
+| [requirements-discovery](1.0.0/skills/requirements-discovery/SKILL.md) | What should happen? | Decide whether a second invitation cancels the first. |
+| [engineering-design](1.0.0/skills/engineering-design/SKILL.md) | Where does this rule belong? | Compare enforcing expiry at the API boundary and in the domain model. |
+| [spike](1.0.0/skills/spike/SKILL.md) | Does the approach work in practice? | Try the riskiest assumption in isolation and report what would rule it out. |
+| [specification-planning](1.0.0/skills/specification-planning/SKILL.md) | How do we split the work? | Give each slice an observable result and a check. |
+| [test-driven-development](1.0.0/skills/test-driven-development/SKILL.md) | What behaviour should the next change deliver? | Prove an expired invitation fails before making the test pass. |
+| [systematic-debugging](1.0.0/skills/systematic-debugging/SKILL.md) | Why does a failure occur? | Reproduce the failure at the expiry boundary and isolate the cause. |
+| [blast-radius](1.0.0/skills/blast-radius/SKILL.md) | Who else depends on this? | Trace older clients that read the invitation response. |
+| [simplify-code](1.0.0/skills/simplify-code/SKILL.md) | Can this be easier to maintain? | Remove duplicate checks while preserving observed behaviour. |
+| [benchmark-checklist](1.0.0/skills/benchmark-checklist/SKILL.md) | Is this genuinely faster? | Compare equivalent requests under the same load and report variation. |
+| [requesting-code-review](1.0.0/skills/requesting-code-review/SKILL.md) | Does the diff meet the intent? | Review against the agreed rule. Report concrete failures and evidence. |
+| [project-verification](1.0.0/skills/project-verification/SKILL.md) | Does the real journey work? | Check acceptance once, then prove a replay fails. |
+
+## Try the installer without granting trust
+
+From the root of this repository, with Git and Python 3.10+ on Linux, use a disposable checkout:
+
+```sh
+repo=$(mktemp -d)
+git init -q "$repo"
+python3 1.0.0/pack.py check "$repo"
+python3 1.0.0/pack.py install "$repo"
+git -C "$repo" status --short
+python3 1.0.0/pack.py remove "$repo"
+git -C "$repo" status --short
+```
+
+Expect untracked `.hermes/` files after installation and a clean checkout after removal. The installer does not edit a profile or grant trust. For actual use see [activation and rollback](1.0.0/README.md). **Trust covers the checkout**, including other Skills in `.hermes/skills` and `.agents/skills` and future changes. Inspect both before granting it. Removal does not revoke trust.
+
+## Compatibility and provenance
+
+The [installer](1.0.0/pack.py) uses the Python standard library. The optional [inspector](companion-1.0.0/inspect_kaji.py) and integration tests target Hermes v1.1.1 on Linux, a local `kaji` profile and the Hermes Python environment. They are not a generic bootstrapper. The companion instructions assume this directory layout under `~/.local/share/yoru/kaji-engineering/`; adapt those paths before using a different location. Cloning this repository does not register profile Skills.
+
+On a configured host with PyYAML and `TMPDIR` set, run `python -B 1.0.0/test_pack.py` and `python -B companion-1.0.0/check.py`. They use disposable checkouts and copies of local Skills. They test discovery and rollback, not model quality.
+
+See the [source map and upstream credits](1.0.0/skills/SOURCES.md) for Matt Pocock, Lauren Tan (poteto) and Nous Research. [Upstream licence notices](1.0.0/skills/notices/) are preserved.
