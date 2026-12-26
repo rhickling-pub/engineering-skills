@@ -4,14 +4,16 @@ A set of engineering Skills for Hermes Agent, enabled one Git checkout at a time
 
 **Reviewing the project?** Read the [worked examples](WORKFLOWS.md), then open a Skill below to see exactly what the agent is asked to do. No installation or GitHub credentials are needed to read the procedures.
 
-## Two ways in
+## Setup and Guidance Skills
 
-- [ask-kaji](companion-1.0.0/ask-kaji/SKILL.md) teaches without starting work. Try: “Which Skill would help me find out why an invitation works twice? Give me a prompt, not a fix.”
-- [setup-kaji](companion-1.0.0/setup-kaji/SKILL.md) checks, installs or removes the package for one checkout. Try: “Check this repository for Kaji Engineering. Make no changes.”
+These two optional Skills live in the agent profile, so you can use them across projects.
 
-These are optional profile-level companions. The eleven project Skills below work independently of the companions.
+- [ask-kaji](setup-and-guidance-1.0.0/ask-kaji/SKILL.md) teaches without starting work. Try: “Which Skill would help me find out why an invitation works twice? Give me a prompt, not a fix.”
+- [setup-kaji](setup-and-guidance-1.0.0/setup-kaji/SKILL.md) checks, installs or removes the package for one checkout. Try: “Check this repository for Kaji Engineering. Make no changes.”
 
-## Choose a Skill
+## Core Skills
+
+These eleven engineering workflows are enabled per repository. You can use them without installing `setup-kaji` or `ask-kaji`.
 
 | Skill | Question | Example request |
 |---|---|---|
@@ -45,8 +47,8 @@ Expect untracked `.hermes/` files after installation and a clean checkout after 
 
 ## Compatibility and provenance
 
-The [installer](1.0.0/pack.py) uses the Python standard library. The optional [inspector](companion-1.0.0/inspect_kaji.py) and integration tests target Hermes v1.1.1 on Linux, a local `kaji` profile and the Hermes Python environment. They are not a generic bootstrapper. The companion instructions assume this directory layout under `~/.local/share/yoru/kaji-engineering/`; adapt those paths before using a different location. Cloning this repository does not register profile Skills.
+The [installer](1.0.0/pack.py) uses the Python standard library. The optional [inspector](setup-and-guidance-1.0.0/inspect_kaji.py) and integration tests target Hermes v1.1.1 on Linux, a local `kaji` profile and the Hermes Python environment. They are not a generic bootstrapper. The Setup and Guidance Skills assume this directory layout under `~/.local/share/yoru/kaji-engineering/`; adapt those paths before using a different location. Cloning this repository does not register profile Skills.
 
-On a configured host with PyYAML and `TMPDIR` set, run `python -B 1.0.0/test_pack.py` and `python -B companion-1.0.0/check.py`. They use disposable checkouts and copies of local Skills. They test discovery and rollback, not model quality.
+On a configured host with PyYAML and `TMPDIR` set, run `python -B 1.0.0/test_pack.py` and `python -B setup-and-guidance-1.0.0/check.py`. They use disposable checkouts and copies of local Skills. They test discovery and rollback, not model quality.
 
 See the [source map and upstream credits](1.0.0/skills/SOURCES.md) for Matt Pocock, Lauren Tan (poteto) and Nous Research. [Upstream licence notices](1.0.0/skills/notices/) are preserved.
